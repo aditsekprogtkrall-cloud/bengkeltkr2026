@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bel Sekolah TKR | SMK KBM 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=Share+Tech+Mono&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .digital-clock {
+            font-family: 'Share Tech Mono', monospace;
+            text-shadow: 0 0 25px rgba(249, 115, 22, 0.4);
+        }
+
+        .status-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .tkr-active-glow {
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+            border-color: rgba(249, 115, 22, 0.6);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="max-w-2xl w-full">
+        <!-- Header Industrial TKR -->
+        <div class="text-center mb-6 relative">
+            <div class="flex justify-center mb-2">
+                <svg class="w-12 h-12 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tighter text-white uppercase">SMK Karya Bahana Mandiri 1</h1>
+            <h2 class="text-orange-500 font-bold uppercase tracking-[0.3em] text-xs">Teknik Kendaraan Ringan</h2>
+        </div>
+
+        <!-- Dashboard Panel -->
+        <div class="glass-panel rounded-3xl p-8 shadow-2xl overflow-hidden relative border-t-4 border-t-orange-500">
+            <div class="relative z-10">
+                <!-- Digital Time Display -->
+                <div class="text-center mb-8">
+                    <div id="clock" class="digital-clock text-7xl md:text-8xl font-bold text-orange-500 mb-2">00:00:00</div>
+                    <div id="date" class="text-slate-400 font-medium uppercase tracking-widest text-xs">Memuat data...</div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div id="initSection" class="flex justify-center mb-6">
+                    <button onclick="startSystem()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        AKTIFKAN PANEL BEL TKR
+                    </button>
+                </div>
+
+                <div id="statusSection" class="hidden flex flex-col items-center mb-6">
+                    <div class="flex items-center gap-2 px-4 py-2 bg-orange-500/10 text-orange-500 rounded-lg border border-orange-500/20 mb-4">
+                        <span class="w-2 h-2 bg-orange-500 rounded-full status-pulse"></span>
+                        <span class="text-xs font-bold tracking-widest uppercase">Pusat Kendali Aktif</span>
+                    </div>
+                    
+                    <div class="w-full bg-white/5 p-4 rounded-2xl border border-white/10 mb-4">
+                        <p class="text-[10px] text-slate-500 uppercase font-bold mb-3 tracking-widest text-center">Panel Navigasi Uji Coba Bel</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="testButtonsGrid"></div>
+                    </div>
+
+                    <div id="nextEvent" class="text-slate-500 text-[10px] uppercase tracking-widest">Menunggu Sinkronisasi Jadwal...</div>
+                </div>
+
+                <!-- Schedule List -->
+                <div class="grid grid-cols-1 gap-3 max-h-[300px] overflow-y-auto pr-3" id="scheduleList"></div>
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-between items-center px-4">
+            <div class="text-slate-600 text-[10px] uppercase font-bold tracking-widest">Workshop Division TKR</div>
+            <div class="text-slate-600 text-[10px]">© 2026 SMK KBM 1</div>
+        </div>
+    </div>
+
+    <!-- Alarm Overlay -->
+    <div id="messageBox" class="fixed inset-0 flex items-center justify-center z-50 hidden bg-black/95 backdrop-blur-xl">
+        <div class="glass-panel p-10 rounded-3xl border-orange-500 border-2 text-center max-w-lg mx-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-orange-500/5 animate-pulse"></div>
+            <div class="relative z-10">
+                <div class="text-orange-500 mb-4 flex justify-center">
+                    <svg id="bellIcon" class="w-20 h-20 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                </div>
+                <div id="messageText" class="text-3xl font-black text-white mb-2 uppercase tracking-tighter">Pengumuman</div>
+                <div id="repeatStatus" class="inline-block px-4 py-1 bg-orange-600 text-white text-xs font-black rounded-full uppercase tracking-widest mb-4">Menyiapkan...</div>
+                <p id="subText" class="text-slate-300 text-base leading-relaxed font-medium italic"></p>
+                <div id="langIndicator" class="mt-4 text-[10px] text-orange-500 font-bold tracking-[0.2em] uppercase">Vokal: Bahasa Indonesia</div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const jadwal = [
+        { jam: "07:00", ket: "Masuk Bengkel TKR", tipe: "Shift Pagi", isLong: true, repeats: 2, soundMode: 'alarm', 
+          info: "Selamat pagi siswa jurusan Teknik Kendaraan Ringan SMK Karya Bahana Mandiri 1. Saatnya masuk ke area bengkel TKR. Mari awali hari dengan persiapan disiplin tinggi, kejujuran, dan berdoa yang dipimpin oleh ketua kelas dengan semangat belajar yang luar biasa. Terima kasih.",
+          engInfo: "Good morning, students of the Light Vehicle Engineering Department of SMK Karya Bahana Mandiri 1. It is time to enter the workshop area. Let's start the day with high discipline, honesty, and a prayer led by the class leader. Have a great study spirit. Thank you." 
+        },
+        { jam: "09:35", ket: "Istirahat Pertama", tipe: "Break", isLong: false, repeats: 3, soundMode: 'chime', 
+          info: "Waktu istirahat pertama telah tiba. Gunakan waktu ini dengan bijak untuk memulihkan energi. Terima kasih.",
+          engInfo: "Attention please. The first break time has arrived. Use this time wisely to recover your energy. Thank you."
+        },
+        { jam: "10:05", ket: "Masuk Isitirahat", tipe: "Shift Pagi", isLong: false, repeats: 3, soundMode: 'chime', 
+          info: "Waktu istirahat selesai. Segera kembali ke area praktik bengkel Teknik Kendaraan Ringan untuk melanjutkan agenda belajar. Terima kasih.",
+          engInfo: "Attention please. The break time is over. Please return to the Light Vehicle Engineering workshop practice area immediately to continue the learning agenda. Thank you."
+        },
+        { jam: "11:40", ket: "Persiapan Sholat Zhuhur", tipe: "Religi", isLong: false, repeats: 3, soundMode: 'chime', 
+          info: "Panggilan ibadah. Saatnya persiapan sholat zhuhur berjamaah bagi seluruh siswa dan siswi jurusan Teknik Kendaraan Ringan. Terima kasih.",
+          engInfo: "Call to worship. It is time to prepare for the Dhuhr prayer in congregation for all students of the Light Vehicle Engineering Department. Thank you."
+        },
+        { jam: "13:00", ket: "Masuk Pelajaran Siang", tipe: "Shift Siang", isLong: true, repeats: 3, soundMode: 'siren', 
+          info: "Jam istirahat sudah selesai saatnya kembali ke area bengkel Teknik Kendaraan Ringan dengan tertib. Terima kasih.",
+          engInfo: "Attention please. The break time is over. It is time to return to the Light Vehicle Engineering workshop area orderly. Thank you."
+        },
+        { jam: "15:15", ket: "Persiapan Sholat Ashar", tipe: "Religi", isLong: false, repeats: 3, soundMode: 'chime', 
+          info: "Saatnya persiapan sholat ashar berjamaah. Mari siswa dan siswi menuju masjid dengan tertib. Terima kasih.",
+          engInfo: "Attention please. It is time to prepare for the Asr prayer in congregation. Students, please go to the mosque orderly. Thank you."
+        },
+        { jam: "15:45", ket: "Masuk Bengkel TKR", tipe: "Shift Siang", isLong: true, repeats: 2, soundMode: 'siren', 
+          info: "Bel masuk telah berbunyi diinfokan kepada siswa dan siswi, untuk masuk kembali ke area bengkel Teknik Kendaraan Ringan dengan tertib. Terima kasih.",
+          engInfo: "Attention please. The entry bell has rung. Students are requested to return to the Light Vehicle Engineering workshop area orderly. Thank you."
+        },
+        { jam: "16:20", ket: "Piket Bengkel TKR", tipe: "Pembersihan", isLong: true, repeats: 3, soundMode: 'chime', 
+          info: "Perhatian kepada seluruh siswa jurusan Teknik Kendaraan Ringan, terutama petugas piket hari ini. Mari laksanakan budaya kerja industri. Bersihkan area bengkel TKR, pastikan bagian dalam dan luar bengkel benar-benar bersih, alat-alat tertata rapi, dan area bebas dari segala jenis sampah. Terima kasih.",
+          engInfo: "Attention to all students of the Light Vehicle Engineering Department, especially those on duty today. Let's implement the industrial work culture. Clean the workshop area, ensure both the inside and outside are completely clean, tools are tidy, and the area is free from any trash. Thank you."
+        },
+        { jam: "16:45", ket: "Selesai Kegiatan", tipe: "Pulang", isLong: true, repeats: 1, soundMode: 'chime', 
+          info: "Seluruh rangkaian kegiatan belajar mengajar jurusan Teknik Kendaraan Ringan hari ini telah selesai. Pastikan area kerja sudah bersih. Terima kasih atas dedikasi Anda, berhati-hatilah saat berkendara pulang ke rumah masing-masing dan sampai berjumpa besok pagi dengan semangat pagi. Terima kasih.",
+          engInfo: "All teaching and learning activities for the Light Vehicle Engineering Department are finished for today. Ensure your work area is clean. Thank you for your dedication, drive safely on your way home, and see you tomorrow morning with great spirit. Thank you."
+        }
+    ];
+
+    let isStarted = false;
+    let audioCtx = null;
+    let isSpeaking = false;
+    let femaleVoice = null;
+
+    function loadVoices() {
+        const voices = window.speechSynthesis.getVoices();
+        femaleVoice = voices.find(v => (v.lang === 'en-US' || v.lang === 'en_US') && 
+            (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Google US English') || v.name.includes('Samantha')));
+        if (!femaleVoice) femaleVoice = voices.find(v => v.lang.startsWith('en'));
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+
+    function startSystem() {
+        isStarted = true;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        loadVoices();
+        document.getElementById('initSection').classList.add('hidden');
+        document.getElementById('statusSection').classList.remove('hidden');
+        createTestButtons();
+        announce("Sistem kontrol bel sekolah jurusan Teknik Kendaraan Ringan SMK Karya Bahana Mandiri satu telah diaktifkan.", false, 1, "SISTEM AKTIF", 'none');
+    }
+
+    function createTestButtons() {
+        const grid = document.getElementById('testButtonsGrid');
+        grid.innerHTML = '';
+        jadwal.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.className = "text-[9px] bg-white/5 hover:bg-orange-500/30 border border-white/10 p-2 rounded-lg text-slate-400 hover:text-white transition uppercase font-bold text-center leading-tight";
+            btn.innerHTML = `<span>${item.jam}</span><br><span class="opacity-60 font-medium">${item.ket.split(' ')[0]}</span>`;
+            btn.onclick = () => {
+                announce(item.info, item.isLong, item.repeats, item.ket, item.soundMode, item.engInfo);
+            };
+            grid.appendChild(btn);
+        });
+    }
+
+    function playSirenSound(duration, callback) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth'; 
+        osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + duration/2);
+        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime + duration - 0.1);
+        gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+        setTimeout(callback, duration * 1000);
+    }
+
+    function playAlarmSound(duration, callback) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth'; 
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + duration/2);
+        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime + duration - 0.1);
+        gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+        setTimeout(callback, duration * 1000);
+    }
+
+    function playChime(isLong = false) {
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.5;
+        masterGain.connect(audioCtx.destination);
+        const playTone = (freq, start, duration) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            g.gain.setValueAtTime(0, start);
+            g.gain.linearRampToValueAtTime(0.6, start + 0.1);
+            g.gain.exponentialRampToValueAtTime(0.01, start + duration);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(start);
+            osc.stop(start + duration);
+        };
+        const now = audioCtx.currentTime;
+        if (isLong) {
+            playTone(261.63, now, 1.0);       
+            playTone(329.63, now + 0.5, 1.0); 
+            playTone(392.00, now + 1.0, 1.0); 
+            playTone(523.25, now + 1.5, 2.5); 
+        } else {
+            playTone(392.00, now, 1.5);       
+            playTone(329.63, now + 0.7, 1.8); 
+        }
+    }
+
+    function announce(text, isLong = false, targetRepeats = 3, title = "PENGUMUMAN", soundMode = 'chime', engText = null) {
+        if (!isStarted || isSpeaking) return;
+        isSpeaking = true;
+
+        const overlay = document.getElementById('messageBox');
+        const subText = document.getElementById('subText');
+        const statusText = document.getElementById('repeatStatus');
+        const titleText = document.getElementById('messageText');
+        const langIndicator = document.getElementById('langIndicator');
+        
+        overlay.classList.remove('hidden');
+        titleText.innerText = title;
+        
+        let currentRepeat = 0;
+
+        if (soundMode === 'alarm') {
+            statusText.innerText = "ALARM MASUK...";
+            let alarmCount = 0;
+            function runAlarm() {
+                alarmCount++;
+                statusText.innerText = `ALARM MASUK: ${alarmCount} / 3`;
+                playAlarmSound(3.0, () => {
+                    if (alarmCount < 3) setTimeout(runAlarm, 800);
+                    else setTimeout(runInfoCycle, 1500);
+                });
+            }
+            runAlarm();
+        } else if (soundMode === 'siren') {
+            statusText.innerText = "SIRINE INDUSTRI...";
+            let sirenCount = 0;
+            function runSiren() {
+                sirenCount++;
+                statusText.innerText = `SIRINE: ${sirenCount} / 3`;
+                playSirenSound(3.0, () => {
+                    if (sirenCount < 3) setTimeout(runSiren, 1000);
+                    else setTimeout(runInfoCycle, 1500);
+                });
+            }
+            runSiren();
+        } else {
+            runInfoCycle();
+        }
+
+        function runInfoCycle() {
+            currentRepeat++;
+            statusText.innerText = `PENGULANGAN INFO: ${currentRepeat} / ${targetRepeats}`;
+            subText.innerText = text;
+            langIndicator.innerText = "Vokal: Bahasa Indonesia";
+            langIndicator.style.color = "#f97316";
+            
+            playChime(isLong);
+
+            const delayBeforeSpeech = isLong ? 4500 : 2500;
+
+            setTimeout(() => {
+                const msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'id-ID';
+                msg.rate = 0.8; 
+                
+                msg.onend = () => {
+                    if (currentRepeat >= targetRepeats && engText) {
+                        setTimeout(runEnglishCycle, 2000);
+                    } else if (currentRepeat < targetRepeats) {
+                        setTimeout(runInfoCycle, 2000);
+                    } else {
+                        isSpeaking = false;
+                        setTimeout(() => overlay.classList.add('hidden'), 3000);
+                    }
+                };
+                window.speechSynthesis.speak(msg);
+            }, delayBeforeSpeech);
+        }
+
+        function runEnglishCycle() {
+            statusText.innerText = "ENGLISH VERSION";
+            subText.innerText = engText;
+            langIndicator.innerText = "Vocal: English (Female)";
+            langIndicator.style.color = "#38bdf8";
+
+            const engMsg = new SpeechSynthesisUtterance();
+            engMsg.text = engText;
+            engMsg.lang = 'en-US';
+            engMsg.rate = 0.85;
+            if (femaleVoice) engMsg.voice = femaleVoice;
+            
+            engMsg.onend = () => {
+                isSpeaking = false;
+                setTimeout(() => overlay.classList.add('hidden'), 3000);
+            };
+            window.speechSynthesis.speak(engMsg);
+        }
+    }
+
+    function update() {
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0];
+        const [h, m, s] = timeStr.split(':');
+        const timeShort = `${h}:${m}`;
+
+        document.getElementById('clock').innerText = timeStr;
+        document.getElementById('date').innerText = now.toLocaleDateString('id-ID', { 
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' 
+        });
+
+        if (isStarted && s === "00") {
+            const ev = jadwal.find(j => j.jam === timeShort);
+            if (ev) {
+                announce(ev.info, ev.isLong, ev.repeats, ev.ket, ev.soundMode, ev.engInfo);
+            }
+        }
+        renderSchedule(timeShort);
+    }
+
+    function renderSchedule(current) {
+        const list = document.getElementById('scheduleList');
+        let nextFound = false;
+
+        list.innerHTML = jadwal.map(item => {
+            const isActive = item.jam === current;
+            const isPassed = item.jam < current;
+            
+            if (!nextFound && item.jam > current) {
+                document.getElementById('nextEvent').innerText = `NEXT: ${item.jam} - ${item.ket}`;
+                nextFound = true;
+            }
+
+            let colorClass = "text-slate-400";
+            let bgClass = "bg-white/5";
+            let borderClass = "border-white/5";
+
+            if (isActive) {
+                colorClass = "text-orange-500";
+                bgClass = "bg-orange-500/10";
+                borderClass = "border-orange-500/50 tkr-active-glow";
+            } else if (isPassed) {
+                colorClass = "text-slate-600";
+                bgClass = "bg-black/40";
+            }
+
+            return `
+                <div class="flex items-center justify-between p-4 rounded-xl border ${borderClass} ${bgClass} transition-all duration-700">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] uppercase tracking-[0.2em] font-black ${isActive ? 'text-orange-500' : 'text-slate-700'}">${item.tipe}</span>
+                        <span class="font-bold tracking-tight ${colorClass} text-sm">${item.ket} ${item.soundMode !== 'chime' ? '⚙️' : ''}</span>
+                    </div>
+                    <div class="text-xl font-bold ${colorClass}">${item.jam}</div>
+                </div>
+            `;
+        }).join('');
+
+        if (!nextFound) document.getElementById('nextEvent').innerText = "SHIFT KERJA SELESAI";
+    }
+
+    setInterval(update, 1000);
+    update();
+</script>
+</body>
+</html>
